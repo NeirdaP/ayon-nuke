@@ -640,3 +640,15 @@ class LoadClip(plugin.NukeLoader):
         last += handle_end
 
         return first, last
+
+
+class LoadClipAsProxy(LoadClip):
+    """
+    Custom loader almost identical to LoadClip, but placing file in the proxy field
+    """
+    label = "Load Clip as Proxy"
+
+    def load(self, context, name, namespace, options):
+        read_node = super().load(context, name, namespace, options)
+        read_node["proxy"].setValue(read_node["file"].getValue())
+        read_node["file"].setValue("")
