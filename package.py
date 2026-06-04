@@ -1,6 +1,6 @@
 name = "nuke"
 title = "Nuke"
-version = "0.4.8+smks-1.0.0"
+version = "0.4.8+smks-1.1.0"
 app_host_name = "nuke"
 client_dir = "ayon_nuke"
 project_can_override_addon_version = True
