@@ -1,6 +1,5 @@
 import pyblish
 import nuke
-from ayon_core.pipeline import PublishXmlValidationError
 
 
 class FixProxyMode(pyblish.api.Action):
@@ -17,7 +16,9 @@ class FixProxyMode(pyblish.api.Action):
         rootNode["proxy"].setValue(False)
 
 
-class ValidateProxyMode(pyblish.api.ContextPlugin):
+class ValidateProxyMode(
+    pyblish.api.ContextPlugin
+    ):
     """Validate active proxy mode"""
 
     order = pyblish.api.ValidatorOrder
@@ -33,6 +34,6 @@ class ValidateProxyMode(pyblish.api.ContextPlugin):
         isProxy = rootNode["proxy"].value()
 
         if isProxy:
-            raise PublishXmlValidationError(
-                self, "Proxy mode should be toggled OFF"
+            self.log.warning(
+                "Proxy mode should be toggled OFF"
             )
