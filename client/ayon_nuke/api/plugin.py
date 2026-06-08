@@ -1410,6 +1410,7 @@ class ExporterReviewMov(ExporterReview):
         self.log.debug(f"Path: {self.path}")
 
         write_node["file"].setValue(str(self.path))
+        write_node["proxy"].setValue(str(self.path))
         write_node["file_type"].setValue(str(self.ext))
         write_node["channels"].setValue(str(self.color_channels))
 
